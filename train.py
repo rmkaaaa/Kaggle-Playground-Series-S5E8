@@ -51,3 +51,7 @@ def encode(x, other):
         for frame in (x, other):
             frame[col] = pd.Categorical(frame[col], categories=levels).codes
     return x, other
+
+
+def enrich(x):
+    return x.assign(contacted=x.pdays.ge(0), seconds_per_attempt=x.duration/x.campaign.clip(lower=1))
