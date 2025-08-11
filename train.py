@@ -55,3 +55,9 @@ def encode(x, other):
 
 def enrich(x):
     return x.assign(contacted=x.pdays.ge(0), seconds_per_attempt=x.duration/x.campaign.clip(lower=1))
+
+
+def reference():
+    if METRIC == "rmse":
+        return DummyRegressor()
+    return DummyClassifier(strategy="prior")
