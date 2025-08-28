@@ -8,4 +8,11 @@ A fixed 20% split (seed 42) is shared by all candidates. Classification splits p
 
 The extended model adds `contacted=x.pdays.ge(0), seconds_per_attempt=x.duration/x.campaign.clip(lower=1)` to the original predictors.
 
+| Model | AUC |
+|---|---:|
+| constant | 0.5000000 |
+| tree | 0.9265411 |
+| boost | 0.9624441 |
+| extended | 0.9621541 |
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
