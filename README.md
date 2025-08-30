@@ -15,4 +15,6 @@ The extended model adds `contacted=x.pdays.ge(0), seconds_per_attempt=x.duration
 | boost | 0.9624441 |
 | extended | 0.9621541 |
 
+Call duration is only known after contact. This score does not measure pre-call targeting.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
