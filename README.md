@@ -17,4 +17,17 @@ The extended model adds `contacted=x.pdays.ge(0), seconds_per_attempt=x.duration
 
 Call duration is only known after contact. This score does not measure pre-call targeting.
 
+## Reproduce
+
+Place the CSV files listed in inputs.sha256 under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
